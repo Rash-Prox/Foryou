@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Confession</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FLOATING HEARTS -->
+    <div id="hearts"></div>
+
+    <!-- DOG INTRO -->
+    <section id="introScreen">
+
+        <h1 id="introCaption">
+            Someone has a letter for you... 💌
+        </h1>
+
+        <div id="dogContainer">
+
+            <div class="dog">
+
+                <!-- TAIL -->
+                <div class="dog-tail"></div>
+
+                <!-- BODY -->
+                <div class="dog-body"></div>
+
+                <!-- LEGS -->
+                <div class="dog-leg leg-back"></div>
+                <div class="dog-leg leg-front"></div>
+
+                <!-- HEAD -->
+                <div class="dog-head">
+
+                    <div class="dog-ear"></div>
+                    <div class="dog-eye"></div>
+                    <div class="dog-snout"></div>
+                    <div class="dog-nose"></div>
+
+                    <!-- LETTER IN MOUTH -->
+                    <div id="dogLetter">
+
+                        <div class="letter-envelope">
+                            <span>♥</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="dogHint">
+                A special delivery is coming...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONFESSION PAGE -->
+    <main id="mainPage" class="content-hidden">
+
+        <div class="card">
+
+            <p class="small-heading">
+                A LITTLE CONFESSION
+            </p>
+
+            <h1>
+                Something I wanted to say...
+            </h1>
+
+            <p class="subtitle">
+                This little letter is just for you. ❤️
+            </p>
+
+            <!-- LOVE LETTER -->
+            <div id="letter" class="letter-hidden">
+
+                <h2 id="greeting"></h2>
+
+                <p id="message"></p>
+
+                <button id="againButton">
+                    Read again
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    
+<script src="script.js"></script>
+<audio id="backgroundMusic" loop>
+    <source src="Confession.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+<script>
+const bgMusic = document.getElementById("backgroundMusic");
+
+bgMusic.volume = 0.3;
+
+// Start music after the visitor's first interaction
+function startMusic() {
+    bgMusic.play()
+        .then(() => {
+            console.log("Background music started!");
+        })
+        .catch(error => {
+            console.log("Music playback blocked:", error);
+        });
+
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("touchstart", startMusic);
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+</script>
+</body>
+</html>
